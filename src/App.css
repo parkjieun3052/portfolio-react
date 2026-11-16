@@ -329,6 +329,87 @@ button {
   font-size: 15px;
 }
 
+.project-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1420px;
+  margin: 24px auto 8px;
+}
+
+.project-slide-frame {
+  width: min(1180px, 100%);
+  padding: 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.03);
+}
+
+.project-slide-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid #ececec;
+  background: #fff;
+}
+
+.slider-arrow {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #f97316;
+  font-size: 34px;
+  line-height: 1;
+  padding: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.slider-arrow:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border: none;
+  border-radius: 50%;
+  background: #e5e7eb;
+  padding: 0;
+}
+
+.dot.active {
+  background: #f97316;
+}
+
+.github-button {
+  border: 1px solid #f97316;
+  background: #f9f9f9;
+  color: #f97316;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.github-button:hover {
+  background: #f97316;
+  color: #fff;
+}
+
 @media (max-width: 768px) {
   .header {
     padding: 0 5%;

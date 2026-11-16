@@ -1,10 +1,34 @@
 import { useState } from 'react'
 import './App.css'
 
+const projectImages = [
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서.png',
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (1).png',
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (2).png',
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (3).png',
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (4).png',
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (5).png',
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (6).png',
+  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (7).png',
+]
+
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [currentProjectIndex, setCurrentProjectIndex] = useState(0)
+
+  const goToPreviousProject = () => {
+    setCurrentProjectIndex((previousIndex) =>
+      previousIndex === 0 ? projectImages.length - 1 : previousIndex - 1,
+    )
+  }
+
+  const goToNextProject = () => {
+    setCurrentProjectIndex((previousIndex) =>
+      previousIndex === projectImages.length - 1 ? 0 : previousIndex + 1,
+    )
+  }
 
   const handleLogin = () => {
     if (email.includes('@') && password.length >= 4) {
@@ -122,8 +146,8 @@ function App() {
           <div className="profile-info">
             <p className="eyebrow">MY PROFILE</p>
             <h2>박지은</h2>
-            <p>1999.00.00</p>
-            <p>example@example.com</p>
+            <p>1999.10.07</p>
+            <p>parkjieun3052@gmail.com</p>
             <p>010-1234-5678</p>
             <p className="profile-intro">
               안녕하세요. 저는 박지은입니다. 자기소개를 작성하는 공간입니다.
@@ -136,12 +160,55 @@ function App() {
         <p className="eyebrow">MY WORK</p>
         <h2>Featured Projects</h2>
         <p>배우고 경험한 내용을 프로젝트로 만들어가고 있습니다.</p>
+
+        <div className="project-slider">
+          <button type="button" className="slider-arrow" onClick={goToPreviousProject} aria-label="Previous project document">
+            ‹
+          </button>
+
+          <div className="project-slide-frame">
+            <img
+              src={projectImages[currentProjectIndex]}
+              alt={`Project document ${currentProjectIndex + 1}`}
+            />
+          </div>
+
+          <button type="button" className="slider-arrow" onClick={goToNextProject} aria-label="Next project document">
+            ›
+          </button>
+        </div>
+
+        <div className="slider-dots" aria-label="Project document navigation">
+          {projectImages.map((image, index) => (
+            <button
+              key={image}
+              type="button"
+              className={index === currentProjectIndex ? 'dot active' : 'dot'}
+              onClick={() => setCurrentProjectIndex(index)}
+              aria-label={`Go to document ${index + 1}`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          className="github-button"
+          onClick={() => window.open('https://project.parkjieun3052.workers.dev/', '_blank', 'noopener,noreferrer')}
+        >
+          Visit Project
+        </button>
       </section>
 
       <section className="contact" id="contact">
         <p className="eyebrow">CONTACT</p>
-        <h2>Let’s Connect</h2>
-        <p>example@example.com</p>
+        <button
+          type="button"
+          className="github-button"
+          onClick={() => window.open('https://github.com/parkjieun3052', '_blank', 'noopener,noreferrer')}
+        >
+          GitHub
+        </button>
+        <p>email: parkjieun3052@gmail.com</p>
       </section>
     </main>
   )
