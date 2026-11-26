@@ -290,6 +290,8 @@ button {
   border: 1px solid #cfcfcf;
   border-radius: 12px;
   flex-shrink: 0;
+  object-fit: cover;
+  object-position: center;
 }
 
 .profile-info {
@@ -408,6 +410,16 @@ button {
 .github-button:hover {
   background: #f97316;
   color: #fff;
+}
+
+.contact-copy-button {
+  margin: 0 6px;
+}
+
+.copy-feedback {
+  margin-top: 16px;
+  color: #777;
+  font-size: 14px;
 }
 
 @media (max-width: 768px) {

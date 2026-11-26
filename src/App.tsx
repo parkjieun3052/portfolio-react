@@ -17,6 +17,25 @@ function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [currentProjectIndex, setCurrentProjectIndex] = useState(0)
+  const [copiedText, setCopiedText] = useState('')
+
+  const copyText = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      const textArea = document.createElement('textarea')
+      textArea.value = text
+      textArea.style.position = 'fixed'
+      textArea.style.opacity = '0'
+      document.body.appendChild(textArea)
+      textArea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textArea)
+    }
+
+    setCopiedText(text)
+    window.setTimeout(() => setCopiedText(''), 2000)
+  }
 
   const goToPreviousProject = () => {
     setCurrentProjectIndex((previousIndex) =>
@@ -142,15 +161,22 @@ function App() {
 
       <section className="profile" id="profile">
         <div className="profile-card">
-          <div className="profile-image" aria-label="Profile placeholder" />
+          <img
+            className="profile-image"
+            src="/jieun-photo.jpg"
+            alt="박지은 프로필 사진"
+          />
           <div className="profile-info">
             <p className="eyebrow">MY PROFILE</p>
             <h2>박지은</h2>
             <p>1999.10.07</p>
             <p>parkjieun3052@gmail.com</p>
-            <p>010-1234-5678</p>
+            <p>010-3052-0991</p>
             <p className="profile-intro">
-              안녕하세요. 저는 박지은입니다. 자기소개를 작성하는 공간입니다.
+              <strong>배우는 것을 넘어, 직접 구현하고 문제를 해결하며 성장하는 개발자 박지은입니다.</strong><br /><br />
+              
+              새로운 기술을 익히는 데 그치지 않고, 원리를 이해하고 직접 적용하는 과정을 중요하게 생각합니다.<br />
+              문제에 부딪히더라도 원인을 하나씩 파악하고 해결하며, 더 나은 방법을 고민합니다.
             </p>
           </div>
         </div>
@@ -158,7 +184,7 @@ function App() {
 
       <section className="projects" id="projects">
         <p className="eyebrow">MY WORK</p>
-        <h2>Featured Projects</h2>
+        <h2>projects</h2>
         <p>배우고 경험한 내용을 프로젝트로 만들어가고 있습니다.</p>
 
         <div className="project-slider">
@@ -208,7 +234,26 @@ function App() {
         >
           GitHub
         </button>
-        <p>email: parkjieun3052@gmail.com</p>
+        <button
+          type="button"
+          className="github-button contact-copy-button"
+          onClick={() => copyText('parkjieun3052@gmail.com')}
+        >
+          Email
+        </button>
+        <button
+          type="button"
+          className="github-button contact-copy-button"
+          onClick={() => copyText('010-3052-0991')}
+        >
+          Phone
+        </button>
+        {copiedText === 'parkjieun3052@gmail.com' && (
+          <p className="copy-feedback">이메일이 복사되었습니다.</p>
+        )}
+        {copiedText === '010-3052-0991' && (
+          <p className="copy-feedback">전화번호가 복사되었습니다.</p>
+        )}
       </section>
     </main>
   )
