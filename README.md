@@ -1,32 +1,62 @@
-# React + TypeScript + Vite
+# Portfolio React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite로 만든 개인 포트폴리오 웹사이트입니다.
+로그인 화면, 프로필 소개, 프로젝트 이미지 슬라이더, 연락처 복사 기능을 포함합니다.
 
-Currently, two official plugins are available:
+## 배포 주소
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 프로젝트 데모: https://project.parkjieun3052.workers.dev/
 
-## React Compiler
+## 주요 기능
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 로그인 화면
+  - 이메일 형식과 4자리 이상 비밀번호 조건을 만족하면 로그인
+  - 비회원으로 둘러보기 버튼 제공
+- 포트폴리오 메인 화면
+  - Home / My Profile / Projects / Contact 섹션 앵커 이동
+  - 로그아웃 기능
+- 프로젝트 슬라이더
+  - public/project-img 폴더의 todak 이미지 11장을 좌우 버튼/도트로 탐색
+- 연락처 복사
+  - Email, Phone 버튼 클릭 시 클립보드 복사
+  - 복사 완료 피드백 문구 표시
 
-## Expanding the Oxlint configuration
+## 기술 스택
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- React 19
+- TypeScript
+- Vite
+- Oxlint
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+## 로컬 실행
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+1. 의존성 설치
+
+   npm install
+
+2. 개발 서버 실행
+
+   npm run dev
+
+3. 프로덕션 빌드
+
+   npm run build
+
+4. 빌드 결과 미리보기
+
+   npm run preview
+
+## 프로젝트 구조
+
+src/
+- App.tsx: 화면 구성 및 주요 UI 로직
+- App.css: 스타일
+- main.tsx: 앱 엔트리
+
+public/
+- project-img/: 프로젝트 슬라이더 이미지
+- jieun-photo.jpg: 프로필 이미지
+
+## 참고
+
+- 프로젝트 이미지는 App.tsx의 projectImages 배열에서 관리합니다.
