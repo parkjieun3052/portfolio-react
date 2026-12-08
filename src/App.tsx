@@ -2,14 +2,17 @@ import { useState } from 'react'
 import './App.css'
 
 const projectImages = [
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서.png',
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (1).png',
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (2).png',
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (3).png',
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (4).png',
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (5).png',
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (6).png',
-  '/project-img/일상 속 심리상담 플랫폼 기술 문서 (7).png',
+  '/project-img/todak (1).png',
+  '/project-img/todak (2).png',
+  '/project-img/todak (3).png',
+  '/project-img/todak (4).png',
+  '/project-img/todak (5).png',
+  '/project-img/todak (6).png',
+  '/project-img/todak (7).png',
+  '/project-img/todak (8).png',
+  '/project-img/todak (9).png',
+  '/project-img/todak (10).png',
+  '/project-img/todak (11).png',
 ]
 
 function App() {
