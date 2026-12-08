@@ -43,7 +43,6 @@ React + TypeScript + Vite로 만든 개인 포트폴리오 웹사이트입니다
    npm run build
 
 4. 빌드 결과 미리보기
-
    npm run preview
 
 ## 프로젝트 구조

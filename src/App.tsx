@@ -148,7 +148,7 @@ function App() {
             <p>
               <span className="orange">visitor@jieun</span>:~$ skills
             </p>
-            <p className="output">HTML · CSS · JavaScript · Python</p>
+            <p className="output">HTML · CSS · Python · JavaScript</p>
 
             <p>
               <span className="orange">visitor@jieun</span>:~$ echo "Hello, World!"
